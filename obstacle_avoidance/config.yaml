@@ -1,0 +1,49 @@
+# ── World ─────────────────────────────────────────────────────────────────────
+world:
+  width:      1.5    # metres
+  height:     1.5    # metres
+  resolution: 0.05   # metres per cell  (30 × 30 grid)
+
+# ── Start A and Goal B  (world frame, metres) ─────────────────────────────────
+start: [0.15, 0.15]
+goal:  [1.35, 1.35]
+
+# ── Obstacle  (world frame, metres) ───────────────────────────────────────────
+obstacle:
+  position: [0.75, 0.75]
+  radius:   0.10          # physical obstacle radius
+
+# ── Robot ─────────────────────────────────────────────────────────────────────
+robot:
+  radius:          0.09   # metres
+  max_speed:       0.30   # m/s
+  min_speed:       0.00   # m/s
+  max_omega:       2.00   # rad/s
+  max_accel:       1.00   # m/s²   (linear)
+  max_delta_omega: 5.00   # rad/s² (angular — high so DWA can plan sharp turns)
+  sensing_radius:  0.40   # metres
+
+# ── Safety ────────────────────────────────────────────────────────────────────
+safety:
+  inflation_margin: 0.05   # buffer beyond robot_radius for DWA collision check
+  astar_extra:      0.12   # additional clearance applied only for A* planning
+
+# ── DWA ───────────────────────────────────────────────────────────────────────
+dwa:
+  dt:             0.10   # control update period       (s)
+  predict_time:   2.00   # rollout horizon             (s)
+  lookahead:      0.30   # look-ahead distance on A* path used as DWA subgoal (m)
+  v_samples:      10     # linear velocity samples
+  omega_samples:  21     # angular velocity samples
+  w_goal:         2.0    # weight: distance from rollout end to subgoal
+  w_path:         0.0    # weight: distance to A* path (subgoal already handles this)
+  w_heading:      1.5    # weight: heading misalignment with subgoal direction
+  w_obstacle:     3.0    # weight: bounded obstacle penalty (0 far, 1 at inflated boundary)
+  w_speed:        2.0    # weight: speed incentive (subtracted — prevents stalling)
+  obs_activation: 0.10   # obstacle penalty activates within this clearance (m)
+
+# ── Visualisation ─────────────────────────────────────────────────────────────
+visualization:
+  update_interval:          50    # ms between animation frames
+  show_candidates:          true
+  max_candidates_displayed: 30
