@@ -8,9 +8,20 @@ The projects were developed on Duckietown-based robots and explore how perceptio
 
 ---
 
+# 👨‍💻 Credits
+
+Developed and maintained by Adam Sattout
+
+Contributions by Yusuf Emir Cömert  
+
+AI Engineering Students @ Hacettepe University
+
+---
+
 # 📚 Projects
 
 - [🧭 A* Autonomous Navigation](#-a-autonomous-navigation)
+- [🚗 Dynamic Window Approach (DWA) Local Navigation](#-dynamic-window-approach-dwa-local-navigation)
 - [📍 Visual Localization with ArUco and Odometry Fusion](#-visual-localization-with-aruco-and-odometry-fusion)
 - [🎯 Monte Carlo Localization](#-monte-carlo-localization)
 
@@ -43,6 +54,43 @@ https://www.youtube.com/watch?v=maETFS25uTY
 
 ---
 
+# 🚗 Dynamic Window Approach (DWA) Local Navigation
+
+![til](Visuals/dwa.jpeg)
+
+This project implements a Dynamic Window Approach (DWA) local planner for autonomous obstacle avoidance and motion control in a differential-drive robot.
+
+The system combines global path planning with real-time local trajectory optimization. A global path is first generated using A* search on an occupancy grid, while DWA continuously evaluates candidate velocity commands to safely guide the robot toward the goal while avoiding nearby obstacles.
+
+At each control cycle, the robot samples multiple linear and angular velocity combinations and predicts their future trajectories over a finite planning horizon. Each candidate trajectory is evaluated according to several criteria including:
+
+- distance to the goal
+- proximity to the global A* path
+- waypoint tracking accuracy
+- heading alignment
+- obstacle clearance
+- forward motion preference
+
+The planner supports both known static obstacles and dynamically detected obstacles using onboard Time-of-Flight sensing. Newly detected obstacles are transformed into the world frame and integrated into the navigation process in real time, allowing the robot to react to unexpected environmental changes.
+
+If no safe forward trajectory exists, the system executes a recovery behavior by temporarily reversing and steering away from the obstacle until a valid path becomes available again.
+
+The project includes a live visualization interface displaying:
+
+- occupancy grid
+- global A* path
+- static and dynamic obstacles
+- sampled DWA trajectories
+- selected optimal trajectory
+- robot pose and heading
+- navigation progress
+
+The resulting system demonstrates how global planning and local reactive navigation can be combined to achieve robust autonomous motion under uncertainty and dynamic conditions.
+
+[View Project Folder](./DWA)
+
+---
+
 # 📍 Visual Localization with ArUco and Odometry Fusion
 
 This project focuses on robot localization using visual landmark observations and wheel encoder odometry.
@@ -66,6 +114,8 @@ A live visualization interface displays the robot trajectory and orientation on 
 
 # 🎯 Monte Carlo Localization
 
+![til](Visuals/MonteCarloDemo.gif)
+
 This project implements Monte Carlo Localization (MCL) using a particle filter to estimate robot pose in ambiguous environments containing repeated visual landmarks.
 
 Instead of maintaining a single pose estimate, the system represents the robot belief as a distribution of particles spread across the environment. Each particle represents a possible robot pose hypothesis.
@@ -83,6 +133,9 @@ The project includes:
 - real-time particle visualization
 
 The resulting system demonstrates how probabilistic robotics techniques can localize a robot even under uncertainty, noisy measurements, and ambiguous landmark configurations.
+
+🎥 Full Demonstration Video:
+https://youtu.be/WHQ-gWjqnSM
 
 [View Project Folder](./Monte_Carlo_Localization)
 
